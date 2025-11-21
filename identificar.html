@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identificar Delito - YIORESUELVO</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>YIORESUELVO</h2>
+                <span class="tagline">Justicia Digital</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="identificar.html" class="active">Identificar Delito</a></li>
+                <li><a href="registrar.html">Registrar Caso</a></li>
+                <li><a href="dashboard.html">Mi Panel</a></li>
+                <li><a href="recursos.html">Recursos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero pequeño -->
+    <section class="hero" style="padding: 2rem 0;">
+        <div class="container">
+            <h1>Identificar mi Delito Informático</h1>
+            <p>Responde este breve cuestionario para determinar si tu caso es conciliable</p>
+        </div>
+    </section>
+
+    <!-- Cuestionario -->
+    <section style="padding: 3rem 0; background-color: var(--light);">
+        <div class="form-container">
+            <div id="questionario">
+                <!-- Pregunta 1 -->
+                <div class="question" id="q1">
+                    <h3>Pregunta 1 de 5</h3>
+                    <p style="font-size: 1.2rem; margin: 1rem 0;"><strong>¿Qué tipo de situación viviste?</strong></p>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <button class="option-btn" onclick="nextQuestion(2, 'phishing')">
+                            🎣 Recibí un mensaje falso de mi banco y me robaron dinero
+                        </button>
+                        <button class="option-btn" onclick="nextQuestion(2, 'acceso')">
+                            🔒 Alguien accedió a mi cuenta/correo/red social sin permiso
+                        </button>
+                        <button class="option-btn" onclick="nextQuestion(2, 'sextorsion')">
+                            💔 Me están extorsionando con fotos/videos íntimos
+                        </button>
+                        <button class="option-btn" onclick="nextQuestion(2, 'robo_identidad')">
+                            👤 Crearon un perfil falso con mi nombre o me suplantaron
+                        </button>
+                        <button class="option-btn" onclick="nextQuestion(2, 'ciberacoso')">
+                            💬 Me están hostigando/amenazando constantemente por internet
+                        </button>
+                        <button class="option-btn" onclick="nextQuestion(2, 'dano')">
+                            🗑️ Borraron o dañaron mi información/archivos digitales
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="question hidden" id="q2">
+                    <h3>Pregunta 2 de 5</h3>
+                    <p style="font-size: 1.2rem; margin: 1rem 0;"><strong>¿Sabes quién es la persona que cometió el delito?</strong></p>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <button class="option-btn" onclick="nextQuestion(3, 'conocido')">
+                            ✅ Sí, conozco su identidad (nombre, teléfono, redes sociales)
+                        </button>
+                        <button class="option-btn" onclick="nextQuestion(3, 'sospecha')">
+                            🤔 Tengo sospecha de quién puede ser
+                        </button>
+                        <button class="option-btn" onclick="showResult('no_conciliable')">
+                            ❌ No, es completamente anónimo (no puedo identificar a la persona)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="question hidden" id="q3">
+                    <h3>Pregunta 3 de 5</h3>
+                    <p style="font-size: 1.2rem; margin: 1rem 0;"><strong>¿Cuánto tiempo ha pasado desde que ocurrió el incidente?</strong></p>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <button class="option-btn" onclick="nextQuestion(4, 'reciente')">
+                            📅 Menos de 3 meses
+                        </button>
+                        <button class="option-btn" onclick="nextQuestion(4, 'medio')">
+                            📅 Entre 3 y 6 meses
+                        </button>
+                        <button class="option-btn" onclick="showResult('no_conciliable')">
+                            📅 Más de 6 meses (puede estar prescrito para conciliación)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="question hidden" id="q4">
+                    <h3>Pregunta 4 de 5</h3>
+                    <p style="font-size: 1.2rem; margin: 1rem 0;"><strong>¿Tienes evidencia del delito?</strong></p>
+                    <p style="color: var(--text-light); margin-bottom: 1rem;">
+                        Por ejemplo: capturas de pantalla, correos, mensajes, transacciones bancarias, etc.
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <button class="option-btn" onclick="nextQuestion(5, 'evidencia_si')">
+                            ✅ Sí, tengo evidencia digital guardada
+                        </button>
+                        <button class="option-btn" onclick="nextQuestion(5, 'evidencia_parcial')">
+                            ⚠️ Tengo algo pero no estoy seguro/a si es suficiente
+                        </button>
+                        <button class="option-btn" onclick="nextQuestion(5, 'evidencia_no')">
+                            ❌ No, no guardé nada
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pregunta 5 -->
+                <div class="question hidden" id="q5">
+                    <h3>Pregunta 5 de 5</h3>
+                    <p style="font-size: 1.2rem; margin: 1rem 0;"><strong>¿Qué buscas como solución?</strong></p>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <button class="option-btn" onclick="showResult('conciliable')">
+                            🤝 Reparación del daño (disculpa, devolución de dinero, compensación)
+                        </button>
+                        <button class="option-btn" onclick="showResult('conciliable')">
+                            ⚖️ Que cumpla una sanción pero con reparación
+                        </button>
+                        <button class="option-btn" onclick="showResult('conciliable')">
+                            🔄 Resolver rápido sin procesos largos
+                        </button>
+                        <button class="option-btn" onclick="showResult('no_conciliable')">
+                            🚨 Solo quiero que vaya a prisión (sin interés en conciliar)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resultado: Conciliable -->
+                <div class="question hidden" id="resultado_conciliable">
+                    <div class="alert alert-success">
+                        <h2 style="color: #065f46;">✅ ¡Tu caso ES conciliable en YIORESUELVO!</h2>
+                    </div>
+                    <div style="background-color: white; padding: 2rem; border-radius: 12px; margin-top: 2rem;">
+                        <h3 style="color: var(--primary-color);">Tu caso cumple con los requisitos:</h3>
+                        <ul style="line-height: 2; margin: 1rem 0;">
+                            <li>✅ Es un delito informático menor</li>
+                            <li>✅ Conoces la identidad del victimario</li>
+                            <li>✅ Ocurrió recientemente</li>
+                            <li>✅ Buscas reparación real del daño</li>
+                        </ul>
+                        <h3 style="color: var(--primary-color); margin-top: 2rem;">Próximos pasos:</h3>
+                        <ol style="line-height: 2; margin: 1rem 0;">
+                            <li><strong>Registra tu caso</strong> con los detalles del incidente</li>
+                            <li><strong>Sube la evidencia</strong> digital que tengas</li>
+                            <li><strong>Notificaremos</strong> a la contraparte para invitarla a conciliar</li>
+                            <li><strong>Agendarás</strong> una videollamada con un conciliador certificado</li>
+                            <li><strong>Resolverás</strong> tu caso en menos de 15 días</li>
+                        </ol>
+                        <div style="margin-top: 2rem;">
+                            <a href="registrar.html" class="btn-submit">Registrar mi Caso Ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resultado: No Conciliable -->
+                <div class="question hidden" id="resultado_no_conciliable">
+                    <div class="alert alert-info">
+                        <h2 style="color: #1e40af;">ℹ️ Tu caso requiere proceso judicial tradicional</h2>
+                    </div>
+                    <div style="background-color: white; padding: 2rem; border-radius: 12px; margin-top: 2rem;">
+                        <h3 style="color: var(--primary-color);">¿Por qué no es conciliable?</h3>
+                        <p style="margin: 1rem 0;">Tu caso presenta características que requieren investigación formal por parte de la Fiscalía:</p>
+                        <ul style="line-height: 2; margin: 1rem 0;">
+                            <li>🔍 Victimario desconocido o anónimo</li>
+                            <li>⏰ Ha pasado demasiado tiempo</li>
+                            <li>📋 Falta de evidencia suficiente</li>
+                            <li>🚨 Gravedad del delito</li>
+                        </ul>
+                        <h3 style="color: var(--primary-color); margin-top: 2rem;">Te recomendamos:</h3>
+                        <ol style="line-height: 2; margin: 1rem 0;">
+                            <li><strong>Presentar denuncia</strong> ante la Fiscalía General de la Nación</li>
+                            <li><strong>Contactar al CAI Virtual:</strong> 📱 +57 601 515 9111 o www.caivirtual.policia.gov.co</li>
+                            <li><strong>Línea de denuncia 24/7:</strong> 📞 #767 desde celular</li>
+                            <li><strong>Recopilar evidencia:</strong> Capturas, correos, mensajes, transacciones</li>
+                        </ol>
+                        <div style="margin-top: 2rem;">
+                            <a href="recursos.html" class="btn-submit" style="background-color: var(--secondary-color);">
+                                Ver Recursos Legales
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>YIORESUELVO</h3>
+                    <p>Plataforma de justicia restaurativa digital para delitos informáticos en Colombia.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="identificar.html">Identificar Delito</a></li>
+                        <li><a href="registrar.html">Registrar Caso</a></li>
+                        <li><a href="recursos.html">Recursos Legales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>📧 contacto@yioresuelvo.co</p>
+                    <p>📱 +57 300 123 4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 YIORESUELVO - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let delitoTipo = '';
+        
+        function nextQuestion(questionNumber, data) {
+            if (data) {
+                delitoTipo = data;
+            }
+            
+            // Ocultar todas las preguntas
+            document.querySelectorAll('.question').forEach(q => {
+                q.classList.add('hidden');
+            });
+            
+            // Mostrar la siguiente pregunta
+            document.getElementById('q' + questionNumber).classList.remove('hidden');
+            
+            // Scroll suave hacia arriba
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+        
+        function showResult(result) {
+            // Ocultar todas las preguntas
+            document.querySelectorAll('.question').forEach(q => {
+                q.classList.add('hidden');
+            });
+            
+            // Mostrar resultado
+            document.getElementById('resultado_' + result).classList.remove('hidden');
+            
+            // Scroll suave hacia arriba
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+    </script>
+
+    <style>
+        .question {
+            padding: 2rem;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .option-btn {
+            background-color: white;
+            border: 2px solid var(--border);
+            padding: 1.2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option-btn:hover {
+            border-color: var(--secondary-color);
+            background-color: #eff6ff;
+            transform: translateX(5px);
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Panel - YIORESUELVO</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>YIORESUELVO</h2>
+                <span class="tagline">Justicia Digital</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="identificar.html">Identificar Delito</a></li>
+                <li><a href="registrar.html">Registrar Caso</a></li>
+                <li><a href="dashboard.html" class="active">Mi Panel</a></li>
+                <li><a href="recursos.html">Recursos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero pequeño -->
+    <section class="hero" style="padding: 2rem 0;">
+        <div class="container">
+            <h1>Mi Panel de Control</h1>
+            <p>Seguimiento de tus casos registrados</p>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section style="padding: 3rem 0; background-color: var(--light);">
+        <div class="container">
+            <!-- Resumen de estadísticas -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>📊 Total de Casos</h3>
+                    <p style="font-size: 2.5rem; color: var(--primary-color); font-weight: bold;" id="totalCasos">0</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>⏳ En Proceso</h3>
+                    <p style="font-size: 2.5rem; color: var(--secondary-color); font-weight: bold;" id="casosActivos">0</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>✅ Resueltos</h3>
+                    <p style="font-size: 2.5rem; color: var(--accent-color); font-weight: bold;" id="casosResueltos">0</p>
+                </div>
+            </div>
+
+            <!-- Lista de casos -->
+            <div style="margin-top: 3rem;">
+                <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">Mis Casos Registrados</h2>
+                <div id="listaCasos">
+                    <!-- Los casos se cargarán dinámicamente aquí -->
+                </div>
+                
+                <!-- Mensaje si no hay casos -->
+                <div id="sinCasos" style="display: none; text-align: center; padding: 3rem; background-color: white; border-radius: 12px;">
+                    <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 1rem;">
+                        📋 Aún no has registrado ningún caso
+                    </p>
+                    <a href="registrar.html" class="btn-submit">Registrar mi Primer Caso</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>YIORESUELVO</h3>
+                    <p>Plataforma de justicia restaurativa digital para delitos informáticos en Colombia.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="identificar.html">Identificar Delito</a></li>
+                        <li><a href="registrar.html">Registrar Caso</a></li>
+                        <li><a href="recursos.html">Recursos Legales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>📧 contacto@yioresuelvo.co</p>
+                    <p>📱 +57 300 123 4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 YIORESUELVO - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cargar casos del localStorage
+        function cargarCasos() {
+            const casos = JSON.parse(localStorage.getItem('casos')) || [];
+            const listaCasos = document.getElementById('listaCasos');
+            const sinCasos = document.getElementById('sinCasos');
+            
+            // Actualizar estadísticas
+            document.getElementById('totalCasos').textContent = casos.length;
+            document.getElementById('casosActivos').textContent = casos.filter(c => c.estado !== 'Resuelto').length;
+            document.getElementById('casosResueltos').textContent = casos.filter(c => c.estado === 'Resuelto').length;
+            
+            if (casos.length === 0) {
+                sinCasos.style.display = 'block';
+                return;
+            }
+            
+            // Mostrar casos
+            listaCasos.innerHTML = '';
+            casos.forEach(caso => {
+                const casoCard = document.createElement('div');
+                casoCard.className = 'dashboard-card';
+                casoCard.style.marginBottom = '1.5rem';
+                
+                let estadoBadge = '';
+                if (caso.estado === 'Pendiente de respuesta') {
+                    estadoBadge = '<span class="status-badge status-pending">⏳ Pendiente de respuesta</span>';
+                } else if (caso.estado === 'En conciliación') {
+                    estadoBadge = '<span class="status-badge status-active">🤝 En conciliación</span>';
+                } else if (caso.estado === 'Resuelto') {
+                    estadoBadge = '<span class="status-badge status-completed">✅ Resuelto</span>';
+                }
+                
+                casoCard.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">${caso.codigo}</h3>
+                            <p style="color: var(--text-light); margin-bottom: 1rem;">
+                                Registrado el ${caso.fechaRegistro}
+                            </p>
+                        </div>
+                        ${estadoBadge}
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <p><strong>Tipo:</strong> ${obtenerNombreDelito(caso.tipoDelito)}</p>
+                        <p><strong>Fecha del incidente:</strong> ${caso.fecha}</p>
+                        <p style="margin-top: 0.5rem;"><strong>Descripción:</strong></p>
+                        <p style="color: var(--text-light);">${caso.descripcion.substring(0, 150)}...</p>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                        <button onclick="verDetalle('${caso.codigo}')" style="padding: 0.5rem 1rem; background-color: var(--secondary-color); color: white; border: none; border-radius: 6px; cursor: pointer;">
+                            Ver Detalles
+                        </button>
+                        <button onclick="simularProgreso('${caso.codigo}')" style="padding: 0.5rem 1rem; background-color: var(--accent-color); color: white; border: none; border-radius: 6px; cursor: pointer;">
+                            Simular Progreso
+                        </button>
+                    </div>
+                `;
+                
+                listaCasos.appendChild(casoCard);
+            });
+        }
+        
+        function obtenerNombreDelito(tipo) {
+            const nombres = {
+                'phishing': 'Phishing / Fraude Bancario',
+                'acceso': 'Acceso Abusivo a Sistema',
+                'sextorsion': 'Sextorsión',
+                'robo_identidad': 'Robo de Identidad Digital',
+                'ciberacoso': 'Ciberacoso',
+                'dano': 'Daño Informático'
+            };
+            return nombres[tipo] || tipo;
+        }
+        
+        function verDetalle(codigo) {
+            alert('Detalles del caso ' + codigo + '\n\nEsta funcionalidad mostraría información completa del caso, evidencia cargada, historial de comunicaciones, etc.');
+        }
+        
+        function simularProgreso(codigo) {
+            const casos = JSON.parse(localStorage.getItem('casos')) || [];
+            const index = casos.findIndex(c => c.codigo === codigo);
+            
+            if (index !== -1) {
+                if (casos[index].estado === 'Pendiente de respuesta') {
+                    casos[index].estado = 'En conciliación';
+                } else if (casos[index].estado === 'En conciliación') {
+                    casos[index].estado = 'Resuelto';
+                } else {
+                    alert('Este caso ya está resuelto');
+                    return;
+                }
+                
+                localStorage.setItem('casos', JSON.stringify(casos));
+                cargarCasos();
+                alert('Estado actualizado a: ' + casos[index].estado);
+            }
+        }
+        
+        // Cargar casos al cargar la página
+        window.onload = cargarCasos;
+    </script>
+</body>
+</html>

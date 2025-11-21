@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Caso - YIORESUELVO</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>YIORESUELVO</h2>
+                <span class="tagline">Justicia Digital</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="identificar.html">Identificar Delito</a></li>
+                <li><a href="registrar.html" class="active">Registrar Caso</a></li>
+                <li><a href="dashboard.html">Mi Panel</a></li>
+                <li><a href="recursos.html">Recursos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero pequeño -->
+    <section class="hero" style="padding: 2rem 0;">
+        <div class="container">
+            <h1>Registrar mi Caso</h1>
+            <p>Completa el formulario para iniciar el proceso de conciliación</p>
+        </div>
+    </section>
+
+    <!-- Formulario -->
+    <section style="padding: 3rem 0; background-color: var(--light);">
+        <div class="form-container">
+            <form id="registroForm">
+                <!-- Sección 1: Datos del solicitante -->
+                <div class="form-section">
+                    <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">
+                        📋 1. Tus Datos (Víctima)
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" required placeholder="Ej: María González Pérez">
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="cedula">Cédula de Ciudadanía *</label>
+                            <input type="text" id="cedula" required placeholder="1234567890">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono/Celular *</label>
+                            <input type="tel" id="telefono" required placeholder="3001234567">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico *</label>
+                        <input type="email" id="email" required placeholder="tucorreo@ejemplo.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ciudad">Ciudad *</label>
+                        <input type="text" id="ciudad" required placeholder="Ej: Medellín">
+                    </div>
+                </div>
+
+                <hr style="margin: 2rem 0; border: 1px solid var(--border);">
+
+                <!-- Sección 2: Datos del delito -->
+                <div class="form-section">
+                    <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">
+                        🔍 2. Detalles del Delito Informático
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="tipoDelito">Tipo de Delito *</label>
+                        <select id="tipoDelito" required>
+                            <option value="">Selecciona el tipo de delito</option>
+                            <option value="phishing">Phishing / Fraude Bancario</option>
+                            <option value="acceso">Acceso Abusivo a Sistema Informático</option>
+                            <option value="sextorsion">Sextorsión</option>
+                            <option value="robo_identidad">Robo de Identidad Digital</option>
+                            <option value="ciberacoso">Ciberacoso / Ciberbullying</option>
+                            <option value="dano">Daño Informático</option>
+                            <option value="otro">Otro (especificar)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fechaIncidente">Fecha del Incidente *</label>
+                        <input type="date" id="fechaIncidente" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descripcion">Descripción Detallada del Incidente *</label>
+                        <textarea id="descripcion" required placeholder="Describe lo que pasó: ¿Cómo ocurrió? ¿Qué plataforma se usó? ¿Qué daño te causó? Incluye todos los detalles relevantes."></textarea>
+                        <small style="color: var(--text-light);">Mínimo 100 caracteres</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="danoCausado">Daño Causado *</label>
+                        <textarea id="danoCausado" placeholder="¿Qué perdiste o qué daño sufriste? Ej: $2,000,000 robados, reputación dañada, acceso perdido, etc."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="evidencia">Evidencia Digital</label>
+                        <input type="file" id="evidencia" multiple accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                        <small style="color: var(--text-light);">
+                            Sube capturas de pantalla, correos, mensajes, transacciones, etc. (Máx. 10 MB por archivo)
+                        </small>
+                    </div>
+                </div>
+
+                <hr style="margin: 2rem 0; border: 1px solid var(--border);">
+
+                <!-- Sección 3: Datos del victimario -->
+                <div class="form-section">
+                    <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">
+                        👤 3. Datos del Victimario (Si los conoces)
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="nombreVictimario">Nombre Completo</label>
+                        <input type="text" id="nombreVictimario" placeholder="Ej: Juan Pérez">
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="cedulaVictimario">Cédula (si la conoces)</label>
+                            <input type="text" id="cedulaVictimario" placeholder="1234567890">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefonoVictimario">Teléfono/Celular</label>
+                            <input type="tel" id="telefonoVictimario" placeholder="3001234567">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emailVictimario">Correo Electrónico</label>
+                        <input type="email" id="emailVictimario" placeholder="correo@ejemplo.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="redesVictimario">Redes Sociales / Usuario</label>
+                        <input type="text" id="redesVictimario" placeholder="@usuario o perfil de Facebook/Instagram/TikTok">
+                    </div>
+                </div>
+
+                <hr style="margin: 2rem 0; border: 1px solid var(--border);">
+
+                <!-- Sección 4: Expectativas -->
+                <div class="form-section">
+                    <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">
+                        🎯 4. ¿Qué Esperas Lograr?
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="solucionEsperada">¿Qué solución esperas? *</label>
+                        <textarea id="solucionEsperada" required placeholder="Ej: Que me devuelva el dinero, que pida disculpas públicas, que borre las publicaciones, etc."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Estoy dispuesto/a a: *</label>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
+                            <label style="font-weight: normal; cursor: pointer;">
+                                <input type="checkbox" name="disposicion" value="dialogar"> Dialogar directamente con la contraparte
+                            </label>
+                            <label style="font-weight: normal; cursor: pointer;">
+                                <input type="checkbox" name="disposicion" value="conciliar"> Llegar a un acuerdo de conciliación
+                            </label>
+                            <label style="font-weight: normal; cursor: pointer;">
+                                <input type="checkbox" name="disposicion" value="reparacion"> Aceptar reparación en lugar de proceso penal completo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="margin: 2rem 0; border: 1px solid var(--border);">
+
+                <!-- Términos y condiciones -->
+                <div class="form-group">
+                    <label style="font-weight: normal; cursor: pointer;">
+                        <input type="checkbox" id="terminos" required>
+                        Acepto los <a href="#" style="color: var(--secondary-color);">términos y condiciones</a> y autorizo el tratamiento de mis datos personales según la <a href="#" style="color: var(--secondary-color);">política de privacidad</a> *
+                    </label>
+                </div>
+
+                <!-- Botón de envío -->
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button type="submit" class="btn-submit">
+                        Registrar Caso y Notificar Contraparte
+                    </button>
+                </div>
+            </form>
+
+            <!-- Mensaje de éxito (oculto inicialmente) -->
+            <div id="mensajeExito" class="alert alert-success" style="display: none; margin-top: 2rem;">
+                <h3>✅ ¡Caso Registrado Exitosamente!</h3>
+                <p style="margin: 1rem 0;">Tu caso ha sido registrado con el código: <strong id="codigoCaso"></strong></p>
+                <p>Hemos enviado una notificación a la contraparte con los datos que proporcionaste.</p>
+                <p><strong>Próximos pasos:</strong></p>
+                <ol style="line-height: 2; margin: 1rem 0;">
+                    <li>Espera la respuesta de la contraparte (máx. 5 días hábiles)</li>
+                    <li>Si acepta, recibirás un email para agendar la videollamada de conciliación</li>
+                    <li>Puedes hacer seguimiento en <a href="dashboard.html" style="color: var(--primary-color);">Mi Panel</a></li>
+                </ol>
+                <div style="margin-top: 1rem;">
+                    <a href="dashboard.html" class="btn-submit">Ir a Mi Panel</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>YIORESUELVO</h3>
+                    <p>Plataforma de justicia restaurativa digital para delitos informáticos en Colombia.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="identificar.html">Identificar Delito</a></li>
+                        <li><a href="registrar.html">Registrar Caso</a></li>
+                        <li><a href="recursos.html">Recursos Legales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>📧 contacto@yioresuelvo.co</p>
+                    <p>📱 +57 300 123 4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 YIORESUELVO - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('registroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validaciones básicas
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const descripcion = document.getElementById('descripcion').value;
+            const terminos = document.getElementById('terminos').checked;
+            
+            if (!terminos) {
+                alert('Debes aceptar los términos y condiciones');
+                return;
+            }
+            
+            if (descripcion.length < 100) {
+                alert('La descripción debe tener al menos 100 caracteres');
+                return;
+            }
+            
+            // Simular registro exitoso
+            const codigoCaso = 'YR-' + Math.floor(Math.random() * 100000);
+            
+            // Guardar en localStorage (simulación de base de datos)
+            const caso = {
+                codigo: codigoCaso,
+                nombre: nombre,
+                email: email,
+                tipoDelito: document.getElementById('tipoDelito').value,
+                fecha: document.getElementById('fechaIncidente').value,
+                descripcion: descripcion,
+                estado: 'Pendiente de respuesta',
+                fechaRegistro: new Date().toLocaleDateString()
+            };
+            
+            // Guardar casos previos o crear array
+            let casos = JSON.parse(localStorage.getItem('casos')) || [];
+            casos.push(caso);
+            localStorage.setItem('casos', JSON.stringify(casos));
+            
+            // Ocultar formulario y mostrar mensaje de éxito
+            document.getElementById('registroForm').style.display = 'none';
+            document.getElementById('mensajeExito').style.display = 'block';
+            document.getElementById('codigoCaso').textContent = codigoCaso;
+            
+            // Scroll al mensaje de éxito
+            document.getElementById('mensajeExito').scrollIntoView({ behavior: 'smooth' });
+            
+            // Simular envío de email
+            console.log('Email enviado a:', email);
+            console.log('Notificación enviada a victimario');
+        });
+    </script>
+</body>
+</html>
